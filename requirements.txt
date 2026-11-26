@@ -1,0 +1,9 @@
+datasets
+transformers
+torch
+sentencepiece
+pandas
+numpy
+matplotlib
+seaborn
+rouge_score
