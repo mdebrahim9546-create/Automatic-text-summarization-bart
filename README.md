@@ -150,6 +150,12 @@ A GPU runtime is recommended to speed up summary generation.
 - `results/evaluation.csv` – ROUGE evaluation results
 - `results/figures/` – Exploratory data analysis visualizations
 - `presentation.pdf` – Project summary and results
+  
+## 13. Use of AI Assistance
+AI tools were used as a support tool during the development of this project. They helped me with the following tasks:
+-Understanding code and libraries: AI helped me understand Python code, libraries, and functions used in the project, especially for loading the dataset, preprocessing text, and using the BART model.
+- Coding assistance: AI helped me write and organize parts of the Python code, including dataset processing, tokenization, generating summaries, and calculating evaluation metrics. I reviewed and ran the code in my notebook.
+-Debugging: When I encountered coding errors, I used AI to understand the error messages, identify possible causes, and find solutions to fix them.
 
 ## References
 
