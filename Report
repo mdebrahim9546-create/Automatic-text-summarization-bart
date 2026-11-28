@@ -1,1 +1,80 @@
-kjvreo]f
+ Automatic Text Summarization Using BART
+1. Introduction
+Text summarization is a Natural Language Processing (NLP) task that automatically generates a shorter version of a document while preserving its main ideas and important information.
+The objective of this project is to develop an automatic text summarization system using the pretrained BART model. The project uses the CNN/DailyMail dataset to generate summaries of news articles and evaluate their quality by comparing them with human-written reference summaries.
+2. Dataset
+The project uses the CNN/DailyMail 3.0.0 dataset, which contains news articles and their corresponding human-written summaries.
+•	Dataset: CNN/DailyMail 3.0.0
+•	Source: Hugging Face
+•	Dataset link: https://huggingface.co/datasets/abisee/cnn_dailymail
+•	Main columns:
+o	article: Original news article
+o	highlights: Human-written reference summary
+o	id: Article identification number
+For this project, 50 test articles were selected using random_state=42 to make the sample reproducible.
+3. Model Used
+The project uses the pretrained BART-large-CNN model developed by Facebook AI.
+•	Model: facebook/bart-large-cnn
+•	Model link: https://huggingface.co/facebook/bart-large-cnn
+•	Architecture: Encoder-decoder Transformer
+•	Parameters: Approximately 406 million
+•	Encoder layers: 12
+•	Decoder layers: 12
+BART is designed to understand text and generate natural-language output. The BART-large-CNN model is already fine-tuned for summarization using CNN/DailyMail-style news articles.
+No additional training or fine-tuning was performed in this project. The pretrained model was used directly to generate summaries.
+4. Methodology
+The project was completed using Python and the Hugging Face Transformers library.
+The main steps were:
+1.	Load the CNN/DailyMail dataset.
+2.	Select 50 articles from the test dataset.
+3.	Load the pretrained BART-large-CNN model and tokenizer.
+4.	Tokenize the original articles.
+5.	Limit input length to a maximum of 1,024 tokens.
+6.	Generate summaries using the model.
+7.	Compare generated summaries with the reference summaries.
+8.	Evaluate the results using ROUGE metrics.
+The following generation settings were used:
+Parameter	Value
+Maximum input length	1,024 tokens
+Maximum summary length	128 tokens
+Minimum summary length	30 tokens
+Beam search	4 beams
+No-repeat n-gram size	3
+Early stopping	True
+5. Exploratory Data Analysis (EDA)
+Exploratory Data Analysis was performed to understand the dataset and the characteristics of the articles and summaries.
+Four visualizations were created:
+1.	Article Word Count Distribution: Shows the distribution of article lengths.
+2.	Reference Summary Word Count Distribution: Shows the distribution of human-written summary lengths.
+3.	Top 15 Frequent Words: Displays the most frequently occurring words in the dataset.
+4.	Article vs. Summary Length: Shows the relationship between article length and summary length.
+The correlation between article word count and summary word count was approximately 0.294, indicating a relatively weak positive relationship.
+These visualizations helped provide a better understanding of the dataset before evaluating the summarization model.
+6. Results and Evaluation
+The generated summaries were compared with the human-written reference summaries using ROUGE metrics.
+ROUGE measures the overlap between generated summaries and reference summaries. The project evaluated ROUGE-1, ROUGE-2, and ROUGE-3 using precision, recall, and F1-score.
+Evaluation Results
+Metric	Precision	Recall	F1-Score
+ROUGE-1	0.4174	0.4965	0.4436
+ROUGE-2	0.2242	0.2635	0.2371
+ROUGE-3	0.1511	0.1779	0.1601
+The results show that the model achieved its highest F1-score on ROUGE-1. The scores decreased for ROUGE-2 and ROUGE-3 because longer sequences of matching words are more difficult to reproduce exactly.
+The notebook also includes five representative examples of generated summaries and their corresponding reference summaries for qualitative review.
+7. Limitations
+Although the model generated meaningful summaries, the project has several limitations:
+•	Only 50 test articles were evaluated, so the results may not represent the entire dataset.
+•	The input length was limited to 1,024 tokens, meaning some longer articles may have been truncated.
+•	ROUGE measures word overlap and does not fully evaluate factual accuracy, readability, or semantic similarity.
+•	The model was already fine-tuned on CNN/DailyMail-style summarization data. Therefore, the selected test examples may not be completely unseen during the model's original fine-tuning.
+•	No additional model training or fine-tuning was performed.
+8. Conclusion and Future Work
+This project successfully implemented an automatic text summarization system using the pretrained BART-large-CNN model.
+The system generated summaries from news articles in the CNN/DailyMail dataset and evaluated their performance using ROUGE-1, ROUGE-2, and ROUGE-3 metrics.
+The results demonstrate that pretrained Transformer models can generate concise summaries while retaining important information from longer articles.
+In future work, the project could be improved by evaluating a larger number of articles, comparing different summarization models, fine-tuning models on additional datasets, and using other evaluation methods to assess factual accuracy and summary quality.
+9. Resources
+•	Dataset: https://huggingface.co/datasets/abisee/cnn_dailymail
+•	Pretrained Model: https://huggingface.co/facebook/bart-large-cnn
+•	Main Libraries: Python, PyTorch, Hugging Face Transformers, Hugging Face Datasets, Pandas, NumPy, Matplotlib, Seaborn, and ROUGE Score.
+The Jupyter Notebook contains the implementation, exploratory data analysis, generated summaries, and evaluation results.
+
